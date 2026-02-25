@@ -3,136 +3,298 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Café Lote 32 — Café gourmet del Eje Cafetero colombiano. Tostado artesanal desde Chinchiná, Caldas. Envíos a todo Colombia." />
-  <title>Café Lote 32 — Café Gourmet de Chinchiná, Caldas</title>
+  <meta name="description" content="Café Lote 32 — Café gourmet tostado artesanal en Chinchiná, Caldas. Envíos a todo Colombia. Bourbón Rosado edición especial." />
+  <title>Café Lote 32 — Tostado Artesanal · Chinchiná, Caldas</title>
   <link rel="stylesheet" href="style.css" />
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 </head>
 <body>
 
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <div class="logo">
+        <span class="logo-text">LOTE 32</span>
+        <span class="logo-sub">CAFÉ GOURMET</span>
+      </div>
+      <div class="nav-links">
+        <a href="#productos">Productos</a>
+        <a href="#origen">Origen</a>
+        <a href="#especial">Edición Especial</a>
+        <a href="#pedir" class="nav-cta">Pedir →</a>
+      </div>
+    </div>
+  </nav>
+
   <!-- HERO -->
   <header class="hero">
-    <div class="hero-overlay"></div>
-    <nav class="nav">
-      <div class="logo">☕ Café Lote 32</div>
-      <a href="#pedir" class="nav-cta">Pedir ahora</a>
-    </nav>
+    <div class="hero-bg">
+      <!-- Foto del proceso de tostado como fondo — reemplazar src con foto real -->
+      <div class="hero-bg-overlay"></div>
+    </div>
     <div class="hero-content">
-      <p class="hero-tag">🌿 Chinchiná, Caldas · Eje Cafetero Colombiano</p>
-      <h1>El café de finca<br/>que mereces probar.</h1>
-      <p class="hero-sub">Tostado artesanal, bolsa a bolsa. No es café de supermercado — es café con historia.</p>
-      <a href="#pedir" class="btn-primary">Pedir por WhatsApp →</a>
+      <p class="hero-eyebrow">Chinchiná, Caldas · +1.750 msnm</p>
+      <h1 class="hero-title">
+        Café de finca.<br/>
+        <em>Tostado con cuidado.</em>
+      </h1>
+      <p class="hero-body">
+        No es café de supermercado.<br/>
+        Es café del Eje Cafetero colombiano, bolsa a bolsa.
+      </p>
+      <div class="hero-actions">
+        <a href="#pedir" class="btn-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.528 5.855L.057 23.882a.5.5 0 0 0 .614.614l6.07-1.47A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.993a9.956 9.956 0 0 1-5.073-1.39l-.363-.215-3.764.912.943-3.668-.236-.376A9.953 9.953 0 0 1 2.007 12C2.007 6.478 6.478 2.007 12 2.007S21.993 6.478 21.993 12 17.522 21.993 12 21.993z"/></svg>
+          Pedir por WhatsApp
+        </a>
+        <a href="#productos" class="btn-outline">Ver productos ↓</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>scroll</span>
+      <div class="scroll-line"></div>
     </div>
   </header>
 
-  <!-- PRODUCTO -->
-  <section class="producto" id="producto">
+  <!-- PROCESO (banda) -->
+  <section class="banda">
+    <div class="banda-inner">
+      <span>☕ Tostado artesanal</span>
+      <span class="sep">·</span>
+      <span>🌿 Eje Cafetero colombiano</span>
+      <span class="sep">·</span>
+      <span>📦 Envíos a todo Colombia</span>
+      <span class="sep">·</span>
+      <span>🫘 Molido o en grano</span>
+      <span class="sep">·</span>
+      <span>☕ Tostado artesanal</span>
+      <span class="sep">·</span>
+      <span>🌿 Eje Cafetero colombiano</span>
+      <span class="sep">·</span>
+      <span>📦 Envíos a todo Colombia</span>
+      <span class="sep">·</span>
+      <span>🫘 Molido o en grano</span>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section class="productos" id="productos">
     <div class="container">
-      <h2>Lo que ofrecemos</h2>
-      <div class="cards">
-        <div class="card">
-          <div class="card-icon">☕</div>
-          <h3>Bolsa de 1 libra</h3>
-          <p class="price">$35.000 COP</p>
-          <p>454g de café tostado gourmet. Molido o en grano, según tu preferencia.</p>
+      <div class="section-header">
+        <p class="section-eyebrow">Nuestros productos</p>
+        <h2>El café que merece<br/>tu mañana.</h2>
+      </div>
+
+      <div class="productos-grid">
+
+        <!-- Producto 1 -->
+        <article class="producto-card">
+          <div class="producto-img producto-img--main">
+            <!-- Foto de la bolsa de 1 libra → agregar cuando se tenga -->
+            <div class="producto-img-placeholder">
+              <span class="placeholder-logo">LOTE 32</span>
+              <span class="placeholder-sub">CAFÉ GOURMET</span>
+            </div>
+          </div>
+          <div class="producto-info">
+            <p class="producto-tag">Producto principal</p>
+            <h3>Café Tostado<br/>1 Libra (454g)</h3>
+            <p class="producto-precio">$35.000 <span>COP</span></p>
+            <ul class="producto-detalles">
+              <li>✓ Tostado artesanal en Chinchiná</li>
+              <li>✓ Disponible molido o en grano</li>
+              <li>✓ Envíos a todo Colombia</li>
+              <li>✓ 3 bolsas o más: <strong>envío gratis</strong></li>
+            </ul>
+            <a href="https://wa.me/573215292824?text=Hola%20Jorge!%20Vi%20la%20página%20de%20Café%20Lote%2032%20y%20quiero%20pedir%20la%20bolsa%20de%201%20libra.%20¿Me%20podés%20dar%20más%20información?" class="btn-wa-small" target="_blank">Pedir por WhatsApp →</a>
+          </div>
+        </article>
+
+        <!-- Producto 2 - Bourbón Rosado -->
+        <article class="producto-card producto-card--especial">
+          <div class="producto-badge">Edición Especial</div>
+          <div class="producto-img producto-img--bourbon">
+            <div class="producto-img-placeholder placeholder-dark">
+              <span class="placeholder-logo">LOTE 32</span>
+              <span class="placeholder-sub">BOURBÓN ROSADO</span>
+            </div>
+          </div>
+          <div class="producto-info">
+            <p class="producto-tag">Café de especialidad</p>
+            <h3>Bourbón Rosado<br/>½ Libra (8 oz)</h3>
+            <p class="producto-precio-consultar">Consultar disponibilidad</p>
+            <div class="notas-cata">
+              <p class="notas-titulo">Notas de catación:</p>
+              <div class="notas-grid">
+                <span>🍓 Fresa</span>
+                <span>🫐 Frambuesa</span>
+                <span>🍫 Caramelo</span>
+                <span>✨ Chocolate</span>
+              </div>
+              <p class="notas-detalle">Proceso Semi Lavado · +1.750 msnm · Acidez jugosa</p>
+            </div>
+            <a href="https://wa.me/573215292824?text=Hola%20Jorge!%20Vi%20la%20página%20y%20me%20interesa%20la%20Edición%20Especial%20Bourbón%20Rosado.%20¿Hay%20disponibilidad?" class="btn-wa-small btn-wa-small--dark" target="_blank">Consultar disponibilidad →</a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Envío gratis banner -->
+      <div class="envio-banner">
+        <p>📦 <strong>3 bolsas o más = envío gratis a todo Colombia.</strong> Pedís hoy, te llega donde estés.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORIGEN / PROCESO -->
+  <section class="origen" id="origen">
+    <div class="container">
+      <div class="origen-grid">
+        <div class="origen-fotos">
+          <!-- Foto 1: tostadora en acción -->
+          <div class="origen-foto origen-foto--grande">
+            <img src="assets/tostadora-1.jpg" alt="Café siendo tostado en Chinchiná, Caldas" onerror="this.parentElement.classList.add('foto-placeholder')" />
+            <div class="foto-placeholder-content">🔥<br/><small>Foto: proceso de tostado</small></div>
+          </div>
+          <!-- Foto 2: granos saliendo -->
+          <div class="origen-foto origen-foto--pequena">
+            <img src="assets/tostadora-2.jpg" alt="Granos de café recién tostados" onerror="this.parentElement.classList.add('foto-placeholder')" />
+            <div class="foto-placeholder-content">☕<br/><small>Foto: granos tostados</small></div>
+          </div>
         </div>
-        <div class="card highlight">
-          <div class="card-badge">⭐ Más pedido</div>
-          <div class="card-icon">📦</div>
-          <h3>3 bolsas o más</h3>
-          <p class="price">$35.000 c/u</p>
-          <p><strong>¡Envío gratis a todo Colombia!</strong> El mejor precio para abastecer tu hogar o negocio.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🌱</div>
-          <h3>Café verde</h3>
-          <p class="price">Consultar</p>
-          <p>Para exportación y tostadores artesanales. Escríbenos para disponibilidad.</p>
+        <div class="origen-texto">
+          <p class="section-eyebrow">El origen</p>
+          <h2>Del corazón del<br/>Eje Cafetero.</h2>
+          <p>Chinchiná, Caldas, es uno de los municipios cafeteros más importantes del mundo. Aquí nace Café Lote 32.</p>
+          <p>Jorge Raul Giraldo lleva décadas trabajando el café colombiano. Cada bolsa que sale de su tostadora es el resultado de años de oficio, no de producción en masa.</p>
+          <div class="origen-datos">
+            <div class="dato">
+              <span class="dato-num">+1.750</span>
+              <span class="dato-label">metros sobre el nivel del mar</span>
+            </div>
+            <div class="dato">
+              <span class="dato-num">100%</span>
+              <span class="dato-label">café colombiano del Eje Cafetero</span>
+            </div>
+          </div>
+          <blockquote>
+            "Tostado con cuidado, bolsa a bolsa. No es café de supermercado — es café de finca."
+            <cite>— Jorge Raul Giraldo, Chinchiná, Caldas</cite>
+          </blockquote>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- POR QUÉ LOTE 32 -->
-  <section class="porque" id="porque">
+  <!-- EDICIÓN ESPECIAL (full bleed) -->
+  <section class="especial" id="especial">
     <div class="container">
-      <div class="porque-grid">
-        <div class="porque-text">
-          <h2>¿Por qué Café Lote 32?</h2>
-          <ul class="features">
-            <li>
-              <span class="feat-icon">🏔️</span>
-              <div>
-                <strong>Del corazón del Eje Cafetero</strong>
-                <p>Chinchiná, Caldas — uno de los municipios cafeteros más reconocidos del mundo.</p>
-              </div>
-            </li>
-            <li>
-              <span class="feat-icon">🔥</span>
-              <div>
-                <strong>Tostado artesanal</strong>
-                <p>Cada bolsa se tuesta con cuidado. No es producción masiva — es café con atención.</p>
-              </div>
-            </li>
-            <li>
-              <span class="feat-icon">🚚</span>
-              <div>
-                <strong>Envíos a todo Colombia</strong>
-                <p>Pedí desde donde estés. 3 bolsas o más, el envío corre por nuestra cuenta.</p>
-              </div>
-            </li>
-            <li>
-              <span class="feat-icon">💬</span>
-              <div>
-                <strong>Atención directa por WhatsApp</strong>
-                <p>Hablás con el cafetero, no con un chatbot. Respuesta rápida y trato personal.</p>
-              </div>
-            </li>
-          </ul>
+      <div class="especial-inner">
+        <div class="especial-texto">
+          <p class="especial-eyebrow">Edición Especial · Disponibilidad limitada</p>
+          <h2>Bourbón Rosado.</h2>
+          <p>Una de las variedades más codiciadas del café de especialidad. Cultivada en las alturas de Caldas, procesada en Semi Lavado para preservar cada nota del grano.</p>
+          <div class="especial-notas">
+            <div class="nota-card">🍓<span>Fresa</span></div>
+            <div class="nota-card">🫐<span>Frambuesa</span></div>
+            <div class="nota-card">🍫<span>Caramelo</span></div>
+            <div class="nota-card">🍫<span>Chocolate</span></div>
+          </div>
+          <div class="especial-specs">
+            <span>Media libra · 8 oz</span>
+            <span>·</span>
+            <span>Proceso Semi Lavado</span>
+            <span>·</span>
+            <span>Molido o en grano</span>
+          </div>
+          <a href="https://wa.me/573215292824?text=Hola%20Jorge!%20Me%20interesa%20el%20Bourbón%20Rosado%20edición%20especial.%20¿Hay%20disponibilidad?" class="btn-wa" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.528 5.855L.057 23.882a.5.5 0 0 0 .614.614l6.07-1.47A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.993a9.956 9.956 0 0 1-5.073-1.39l-.363-.215-3.764.912.943-3.668-.236-.376A9.953 9.953 0 0 1 2.007 12C2.007 6.478 6.478 2.007 12 2.007S21.993 6.478 21.993 12 17.522 21.993 12 21.993z"/></svg>
+            Consultar disponibilidad
+          </a>
         </div>
-        <div class="porque-visual">
-          <div class="quote-card">
-            <p class="quote">"No es café de supermercado. Es café de finca, tostado con cuidado, bolsa a bolsa."</p>
-            <p class="quote-author">— Jorge Raul Giraldo<br/><small>Caficultor, Chinchiná, Caldas</small></p>
+        <div class="especial-visual">
+          <div class="especial-etiqueta">
+            <div class="etiqueta-inner">
+              <p class="etiqueta-proceso">Proceso: Semi Lavado · Molido · En grano</p>
+              <div class="etiqueta-logo">LOTE 32</div>
+              <p class="etiqueta-alt">&gt; 1,750 msnm</p>
+              <div class="etiqueta-titulo">
+                <p>EDICIÓN ESPECIAL</p>
+                <h3>BOURBÓN<br/>ROSADO</h3>
+              </div>
+              <p class="etiqueta-origen">Caldas, Colombia</p>
+              <p class="etiqueta-peso">8 oz | ½ LB</p>
+              <div class="etiqueta-notas">
+                <p>NOTAS:</p>
+                <p>Fresa, frambuesa, caramelo, chocolate y una acidez jugosa.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA PRINCIPAL -->
-  <section class="cta-section" id="pedir">
-    <div class="container cta-inner">
-      <h2>¿Listo para probarlo?</h2>
-      <p>Escribile directamente a Jorge por WhatsApp. Te responde él mismo.</p>
-      <div class="price-reminder">
-        <span>1 libra — <strong>$35.000</strong></span>
-        <span class="separator">·</span>
-        <span>3+ bolsas — <strong>Envío gratis</strong></span>
-        <span class="separator">·</span>
-        <span>📦 Todo Colombia</span>
+  <!-- TESTIMONIO -->
+  <section class="testimonio">
+    <div class="container">
+      <div class="testimonio-inner">
+        <div class="testi-icon">❤️</div>
+        <blockquote class="testi-quote">"Muy rico!!"</blockquote>
+        <p class="testi-autor">— Federico Echeverri, después de su primera bolsa de Lote 32</p>
+        <p class="testi-sub">Pedido directo por WhatsApp · Entregado en Colombia</p>
       </div>
-      <!-- REEMPLAZA el número 573XXXXXXXXXX con el número de WhatsApp de Jorge -->
-      <a href="https://wa.me/573215292824?text=Hola%20Jorge!%20Vi%20la%20página%20de%20Café%20Lote%2032%20y%20quiero%20pedir%20café.%20¿Me%20podés%20dar%20más%20información?" 
-         class="btn-whatsapp" 
-         target="_blank" 
-         rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.528 5.855L.057 23.882a.5.5 0 0 0 .614.614l6.07-1.47A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.993a9.956 9.956 0 0 1-5.073-1.39l-.363-.215-3.764.912.943-3.668-.236-.376A9.953 9.953 0 0 1 2.007 12C2.007 6.478 6.478 2.007 12 2.007S21.993 6.478 21.993 12 17.522 21.993 12 21.993z"/></svg>
-        Escribir a Jorge por WhatsApp
-      </a>
-      <p class="cta-note">También podés escribirnos en Instagram: <a href="https://instagram.com/cafelote32" target="_blank">@cafelote32</a></p>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final" id="pedir">
+    <div class="container">
+      <div class="cta-final-inner">
+        <p class="section-eyebrow">¿Listo para probarlo?</p>
+        <h2>Escribile a Jorge.<br/>Él mismo te responde.</h2>
+        <p>Sin intermediarios. Sin app nueva. Solo WhatsApp y café colombiano en tu puerta.</p>
+
+        <div class="cta-precios">
+          <div class="precio-item">
+            <span class="precio-nombre">1 libra (454g)</span>
+            <span class="precio-valor">$35.000 COP</span>
+          </div>
+          <div class="precio-divider"></div>
+          <div class="precio-item precio-item--highlight">
+            <span class="precio-nombre">3 bolsas o más</span>
+            <span class="precio-valor">Envío gratis 🎉</span>
+          </div>
+        </div>
+
+        <a href="https://wa.me/573215292824?text=Hola%20Jorge!%20Vi%20la%20página%20de%20Café%20Lote%2032%20y%20quiero%20pedir%20café.%20¿Me%20podés%20dar%20más%20información?"
+           class="btn-wa btn-wa--grande"
+           target="_blank"
+           rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.528 5.855L.057 23.882a.5.5 0 0 0 .614.614l6.07-1.47A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.993a9.956 9.956 0 0 1-5.073-1.39l-.363-.215-3.764.912.943-3.668-.236-.376A9.953 9.953 0 0 1 2.007 12C2.007 6.478 6.478 2.007 12 2.007S21.993 6.478 21.993 12 17.522 21.993 12 21.993z"/></svg>
+          Pedir por WhatsApp — +57 321 529 2824
+        </a>
+
+        <p class="cta-instagram">También en Instagram: <a href="https://instagram.com/cafelote32" target="_blank">@cafelote32</a></p>
+      </div>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer class="footer">
-    <div class="container">
-      <p>☕ <strong>Café Lote 32</strong> · Chinchiná, Caldas, Colombia</p>
-      <p><a href="https://instagram.com/cafelote32" target="_blank">@cafelote32</a></p>
-      <p class="footer-copy">Café gourmet del Eje Cafetero · Tostado artesanal · Envíos a todo Colombia</p>
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <span class="logo-text">LOTE 32</span>
+        <span class="logo-sub">CAFÉ GOURMET</span>
+      </div>
+      <div class="footer-info">
+        <p>Chinchiná, Caldas, Colombia</p>
+        <p><a href="tel:+573215292824">+57 321 529 2824</a></p>
+        <p><a href="https://instagram.com/cafelote32" target="_blank">@cafelote32</a></p>
+      </div>
+      <p class="footer-copy">Café gourmet del Eje Cafetero · Tostado artesanal · Envíos a toda Colombia</p>
     </div>
   </footer>
 
