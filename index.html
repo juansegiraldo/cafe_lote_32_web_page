@@ -524,7 +524,7 @@ const VARIETALES=[
  {id:"bourbon-papayo",n:"Bourbón Papayo",p:"Semilavado",s:"88,75",alt:"> 1.750 msnm",notas:["Mora","Manzanilla","Floral","Chocolate","Licor","Sedoso","Caramelo"],f:["frutal","floral"],c:"--pap"},
  {id:"maragogipe",n:"Maragogipe",p:"Honey",s:"87",alt:"> 1.750 msnm",notas:["Manzanilla","Cardamomo","Dulce","Floral","Caramelo","Panela"],f:["floral","dulce","especiado"],c:"--mar"},
  {id:"caturra-chiroso",n:"Caturra Chiroso",p:"Lavado",s:"86,5",alt:"> 1.750 msnm",notas:["Cítrico","Floral","Panela","Chocolate fresco","Caramelo"],f:["frutal","floral"],c:"--chi"},
- {id:"sudan-rume",n:"Sudán Rume",p:"Lavado",s:"86,25",alt:"> 1.750 msnm",notas:["Dulce","Caramelo","Panela","Frutos secos","Nuez"],f:["dulce"],c:"--sud"}
+ {id:"sudan-rume",n:"Sudán Rumé",p:"Lavado",s:"86,25",alt:"> 1.750 msnm",notas:["Dulce","Caramelo","Panela","Frutos secos","Nuez"],f:["dulce"],c:"--sud"}
 ];
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>"$"+n.toLocaleString("es-CO");
@@ -629,7 +629,7 @@ function render(){
   const L=$("#lines");
   if(!cart.length){
     L.innerHTML=`<div class="empty"><p>Tu pedido está vacío.</p><button class="btn" type="button" id="goShop">Ver los cafés <span class="arr">→</span></button></div>`;
-    $("#goShop").onclick=()=>{$("#cart").close();location.hash="cafe"};
+    $("#goShop").onclick=()=>{$("#cart").close();setTimeout(()=>{$("#cafe").scrollIntoView({behavior:"smooth"});history.replaceState(null,"","#cafe")},60)};
     $("#extras").hidden=true; $("#cFoot").hidden=true; return;
   }
   $("#extras").hidden=false; $("#cFoot").hidden=false;
