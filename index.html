@@ -419,10 +419,11 @@ dialog.det[open]{animation:pop .3s var(--ease)}
     <div class="label">Caja</div>
     <div class="opts two" id="dBox" role="group" aria-label="Caja">
       <button class="opt" type="button" aria-pressed="true" data-n="12">Caja de 12<small>12 drips de 12 g</small></button>
+      <button class="opt" type="button" aria-pressed="false" data-n="10">Caja de 10<small>10 drips de 12 g</small></button>
     </div>
     <div class="label">¿Qué café lleva?</div>
     <div class="opts two" id="dMode" role="group" aria-label="Qué café lleva">
-      <button class="opt" type="button" aria-pressed="true" data-m="gourmet">Solo Gourmet<small>los 12 iguales</small></button>
+      <button class="opt" type="button" aria-pressed="true" data-m="gourmet">Solo Gourmet<small id="dAll">los 12 iguales</small></button>
       <button class="opt" type="button" aria-pressed="false" data-m="mix">Arma tu caja<small>Gourmet y varietales</small></button>
     </div>
     <div id="mixBox" hidden>
@@ -556,7 +557,8 @@ const PRECIOS = {
   "gourmet|Una libra":   null,
   "varietal":            null,           // precio de la media libra de cualquier varietal
   "geisha":              null,           // si el Geisha tiene un precio distinto, póngalo aquí
-  "drips|12":            null            // precio de la caja de 12 drips
+  "drips|12":            null,           // precio de la caja de 12 drips
+  "drips|10":            null            // precio de la caja de 10 drips
 };
 /* ============================================================ */
 
@@ -668,6 +670,13 @@ function dpState(){
   $("#dpPrice").textContent=falta>0?`Te faltan ${falta} drip${falta>1?"s":""} para completar la caja.`:(p!=null?fmt(p*DR.qty):"Jorge te confirma el precio por WhatsApp.");
 }
 $$("#dMode .opt").forEach(b=>b.onclick=()=>{$$("#dMode .opt").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");DR.mode=b.dataset.m;$("#mixBox").hidden=DR.mode!=="mix";renderMix()});
+$$("#dBox .opt").forEach(b=>b.onclick=()=>{
+  $$("#dBox .opt").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");
+  DR.n=+b.dataset.n; $("#dAll").textContent=`los ${DR.n} iguales`;
+  /* si la caja se achica, quita drips desde el último café elegido */
+  for(let k=DR_OPC.length-1;k>=0&&mixTotal()>DR.n;k--){const id=DR_OPC[k].id;while(DR.mix[id]&&mixTotal()>DR.n){DR.mix[id]--;if(!DR.mix[id])delete DR.mix[id]}}
+  renderMix();
+});
 $("#mixClear").onclick=()=>{DR.mix={};renderMix()};
 $("#dpMinus").onclick=()=>{DR.qty=Math.max(1,DR.qty-1);$("#dpQty").value=DR.qty;dpState()};
 $("#dpPlus").onclick=()=>{DR.qty=Math.min(20,DR.qty+1);$("#dpQty").value=DR.qty;dpState()};
