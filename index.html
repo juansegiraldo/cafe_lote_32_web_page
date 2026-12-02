@@ -159,6 +159,23 @@ p{margin:0}
 .card .row .btn{flex:1}
 .card .more{flex:0 0 auto;padding-inline:14px}
 
+/* ===== Drips ===== */
+#drips{border-top:1px solid var(--line)}
+.dripImg{display:block;width:100%;max-width:240px;height:auto;justify-self:center;box-shadow:0 1px 0 rgba(0,0,0,.04),0 30px 50px -30px rgba(0,0,0,.45)}
+@media (max-width:820px){.dripImg{max-width:180px}}
+.mix{margin-top:14px;border-top:1px solid var(--line)}
+.mixRow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mixRow span{display:flex;align-items:center;gap:9px}
+.mixRow span i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.mixRow .qty{height:36px}
+.qty button:disabled,.btn:disabled{opacity:.3;cursor:not-allowed}
+.mixBar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:14px;color:var(--muted)}
+.mixBar b{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
+.mixBar button{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:0}
+.meter{height:3px;background:var(--line);margin-top:10px}
+.meter i{display:block;height:100%;width:0;background:var(--fg);transition:width .25s}
+.meter.full i{background:var(--wa)}
+
 /* ===== Cómo pedir ===== */
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:48px}
 .how b{display:block;font-size:44px;font-weight:300;line-height:1;margin-bottom:18px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -219,6 +236,7 @@ dialog.cart[open]{display:flex;flex-direction:column;animation:slide .32s var(--
 .line{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
 .line img,.line .sw{width:44px;height:48px;object-fit:cover;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
 .line .sw{display:grid;place-items:center}
+.line img.drip{object-fit:contain}
 .line .sw i{width:16px;height:30px;background:var(--ink);-webkit-mask:url(logo-lote32-vertical.png) center/contain no-repeat;mask:url(logo-lote32-vertical.png) center/contain no-repeat}
 .line .t{font-weight:500;font-size:15px}
 .line .d{font-size:13px;color:var(--muted)}
@@ -273,7 +291,7 @@ dialog.det[open]{animation:pop .3s var(--ease)}
 <body>
 
 <header><div class="wrap bar">
-  <nav><a href="#cafe">Café gourmet</a><a href="#varietales">Varietales</a></nav>
+  <nav><a href="#cafe">Café gourmet</a><a href="#varietales">Varietales</a><a href="#drips">Drips</a></nav>
   <a class="brand" href="#top" aria-label="Lote 32, inicio"><span class="o" aria-hidden="true"></span></a>
   <button class="cartBtn" id="openCart" type="button" aria-haspopup="dialog" aria-label="Ver mi pedido"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span class="lbltxt">Mi pedido</span><span class="n"><b id="count">0</b></span></button>
 </div></header>
@@ -347,6 +365,34 @@ dialog.det[open]{animation:pop .3s var(--ease)}
     </div>
   </div>
   <div class="grid" id="vgrid"></div>
+</div></section>
+
+<section id="drips"><div class="wrap prod">
+  <img class="dripImg" src="etiquetas/drip.webp" alt="Bolsita de drip Lote 32" width="800" height="1413" loading="lazy">
+  <div>
+    <div class="eyebrow">Para la oficina, el viaje o regalar</div>
+    <h2>Drips Lote 32</h2>
+    <p class="notes">Café de filtro en bolsita: la abres, la cuelgas en la taza y le viertes agua caliente. Sin cafetera.</p>
+    <div class="label">Caja</div>
+    <div class="opts two" id="dBox" role="group" aria-label="Caja">
+      <button class="opt" type="button" aria-pressed="true" data-n="12">Caja de 12<small>12 drips</small></button>
+    </div>
+    <div class="label">¿Qué café lleva?</div>
+    <div class="opts two" id="dMode" role="group" aria-label="Qué café lleva">
+      <button class="opt" type="button" aria-pressed="true" data-m="gourmet">Solo Gourmet<small>los 12 iguales</small></button>
+      <button class="opt" type="button" aria-pressed="false" data-m="mix">Arma tu caja<small>Gourmet y varietales</small></button>
+    </div>
+    <div id="mixBox" hidden>
+      <div class="mix" id="mixList"></div>
+      <div class="mixBar"><span>Llevas <b id="mixN">0</b> de <b id="mixMax">12</b> drips</span><button type="button" id="mixClear">Empezar de nuevo</button></div>
+      <div class="meter" id="mixMeter"><i></i></div>
+    </div>
+    <div class="buy">
+      <div class="qty"><button type="button" id="dpMinus" aria-label="Menos">−</button><output id="dpQty">1</output><button type="button" id="dpPlus" aria-label="Más">+</button></div>
+      <button class="btn" type="button" id="dpAdd">Agregar al pedido</button>
+    </div>
+    <p class="price" id="dpPrice"></p>
+  </div>
 </div></section>
 
 <section id="como"><div class="wrap">
@@ -466,7 +512,8 @@ const PRECIOS = {
   "gourmet|Media libra": null,
   "gourmet|Una libra":   null,
   "varietal":            null,           // precio de la media libra de cualquier varietal
-  "geisha":              null            // si el Geisha tiene un precio distinto, póngalo aquí
+  "geisha":              null,           // si el Geisha tiene un precio distinto, póngalo aquí
+  "drips|12":            null            // precio de la caja de 12 drips
 };
 /* ============================================================ */
 
@@ -486,11 +533,11 @@ const ICON_OK='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentCol
 
 let cart=store.get("l32-cart")||[];
 let datos=store.get("l32-datos")||{};
-cart=cart.filter(i=>i.tipo==="gourmet"||VARIETALES.some(v=>v.id===i.id));
+cart=cart.filter(i=>i.tipo==="gourmet"||i.tipo==="drip"||VARIETALES.some(v=>v.id===i.id));
 
-function precio(i){ if(i.tipo==="gourmet") return PRECIOS["gourmet|"+i.tam]; return (i.id==="geisha"&&PRECIOS.geisha!=null)?PRECIOS.geisha:PRECIOS.varietal; }
-function nombreLinea(i){return i.tipo==="gourmet"?"Café Gourmet":i.nombre}
-function detalleLinea(i){return i.tipo==="gourmet"?`${i.tam} · ${i.mol}`:"Media libra · En grano"}
+function precio(i){ if(i.tipo==="gourmet") return PRECIOS["gourmet|"+i.tam]; if(i.tipo==="drip") return PRECIOS["drips|"+i.n]; return (i.id==="geisha"&&PRECIOS.geisha!=null)?PRECIOS.geisha:PRECIOS.varietal; }
+function nombreLinea(i){return i.tipo==="gourmet"?"Café Gourmet":i.tipo==="drip"?`Caja de ${i.n} drips`:i.nombre}
+function detalleLinea(i){return i.tipo==="gourmet"?`${i.tam} · ${i.mol}`:i.tipo==="drip"?i.det:"Media libra · En grano"}
 function enPedido(id){return cart.filter(i=>i.id===id).reduce((a,b)=>a+b.qty,0)}
 
 /* Cabecera: al bajar queda solo la O */
@@ -537,6 +584,37 @@ $("#gAdd").onclick=e=>{add({key:`gourmet|${g.tam}|${g.mol}`,tipo:"gourmet",tam:g
 function gPrice(){const p=PRECIOS["gourmet|"+g.tam];$("#gPrice").textContent=p!=null?fmt(p*g.qty):"Jorge te confirma el precio por WhatsApp."}
 gPrice();
 
+/* Drips: caja solo Gourmet o armada a tu gusto */
+const DR={n:12,mode:"gourmet",qty:1,mix:{}};
+const DR_OPC=[{id:"gourmet",n:"Café Gourmet",c:"--fg"},...VARIETALES.map(v=>({id:v.id,n:v.n,c:v.c}))];
+const mixTotal=()=>Object.values(DR.mix).reduce((a,b)=>a+b,0);
+function renderMix(){
+  const t=mixTotal();
+  $("#mixList").innerHTML=DR_OPC.map(o=>{const q=DR.mix[o.id]||0;return `<div class="mixRow" style="--c:var(${o.c})"><span><i></i>${o.n}</span>
+    <div class="qty"><button type="button" data-m="${o.id}" data-d="-1" aria-label="Menos ${o.n}"${q?"":" disabled"}>−</button><output>${q}</output><button type="button" data-m="${o.id}" data-d="1" aria-label="Más ${o.n}"${t>=DR.n?" disabled":""}>+</button></div></div>`}).join("");
+  $$("#mixList [data-m]").forEach(b=>b.onclick=()=>{const id=b.dataset.m,q=(DR.mix[id]||0)+ +b.dataset.d;if(q<=0)delete DR.mix[id];else if(mixTotal()<DR.n||+b.dataset.d<0)DR.mix[id]=q;renderMix()});
+  $("#mixN").textContent=t; $("#mixMax").textContent=DR.n;
+  $("#mixMeter i").style.width=(t/DR.n*100)+"%"; $("#mixMeter").classList.toggle("full",t===DR.n);
+  dpState();
+}
+function dpState(){
+  const falta=DR.mode==="mix"?DR.n-mixTotal():0;
+  $("#dpAdd").disabled=falta>0;
+  const p=PRECIOS["drips|"+DR.n];
+  $("#dpPrice").textContent=falta>0?`Te faltan ${falta} drip${falta>1?"s":""} para completar la caja.`:(p!=null?fmt(p*DR.qty):"Jorge te confirma el precio por WhatsApp.");
+}
+$$("#dMode .opt").forEach(b=>b.onclick=()=>{$$("#dMode .opt").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");DR.mode=b.dataset.m;$("#mixBox").hidden=DR.mode!=="mix";renderMix()});
+$("#mixClear").onclick=()=>{DR.mix={};renderMix()};
+$("#dpMinus").onclick=()=>{DR.qty=Math.max(1,DR.qty-1);$("#dpQty").value=DR.qty;dpState()};
+$("#dpPlus").onclick=()=>{DR.qty=Math.min(20,DR.qty+1);$("#dpQty").value=DR.qty;dpState()};
+$("#dpAdd").onclick=e=>{
+  let det="Solo Café Gourmet";
+  if(DR.mode==="mix"){if(mixTotal()!==DR.n)return;det="Armada: "+DR_OPC.filter(o=>DR.mix[o.id]).map(o=>`${DR.mix[o.id]} ${o.n}`).join(", ")}
+  add({key:`drip|${DR.n}|${det}`,tipo:"drip",n:DR.n,det,qty:DR.qty},e.currentTarget);
+  DR.qty=1;$("#dpQty").value=1;dpState();
+};
+renderMix();
+
 /* Pedido */
 function add(item,btn){
   const ex=cart.find(x=>x.key===item.key); ex?ex.qty+=item.qty:cart.push(item);
@@ -556,7 +634,7 @@ function render(){
   }
   $("#extras").hidden=false; $("#cFoot").hidden=false;
   L.innerHTML=cart.map((i,k)=>{const p=precio(i);return `<div class="line">
-    ${i.tipo==="gourmet"?'<div class="sw"><i></i></div>':`<img src="etiquetas/${i.id}.webp" alt="">`}
+    ${i.tipo==="gourmet"?'<div class="sw"><i></i></div>':`<img src="etiquetas/${i.tipo==="drip"?"drip":i.id}.webp" alt=""${i.tipo==="drip"?' class="drip"':""}>`}
     <div><div class="t">${nombreLinea(i)}</div><div class="d">${detalleLinea(i)}${p!=null?" · "+fmt(p*i.qty):""}</div><button class="rm" type="button" data-k="${k}">Quitar</button></div>
     <div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="Menos">−</button><output>${i.qty}</output><button type="button" data-k="${k}" data-d="1" aria-label="Más">+</button></div>
   </div>`}).join("");
